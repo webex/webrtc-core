@@ -528,61 +528,71 @@ describe('LocalMicrophoneStream', () => {
       expect(getUserMediaSpy).not.toHaveBeenCalled();
       expect(systemAudioTrackStopSpy).not.toHaveBeenCalled();
     });
+  });
 
-    describe('constraintHandlers option', () => {
-      /**
-       * Create a stub effect that records the events it is subscribed to.
-       *
-       * @param id - The effect ID.
-       * @param kind - The effect kind.
-       * @returns The stub effect.
-       */
-      const createEffect = (id: string, kind: string): TrackEffect =>
-        ({
-          id,
-          kind,
-          isEnabled: false,
-          dispose: jest.fn().mockResolvedValue(undefined),
-          load: jest.fn().mockResolvedValue(undefined),
-          on: jest.fn(),
-          off: jest.fn(),
-        } as unknown as TrackEffect);
+  describe('addEffect', () => {
+    let microphoneStream: LocalMicrophoneStream;
 
-      it('should skip constraint events only for the effect added with constraintHandlers false', async () => {
-        expect.hasAssertions();
+    /**
+     * Create a stub effect that records the events it is subscribed to.
+     *
+     * @param id - The effect ID.
+     * @param kind - The effect kind.
+     * @returns The stub effect.
+     */
+    const createEffect = (id: string, kind: string): TrackEffect =>
+      ({
+        id,
+        kind,
+        isEnabled: false,
+        dispose: jest.fn().mockResolvedValue(undefined),
+        load: jest.fn().mockResolvedValue(undefined),
+        on: jest.fn(),
+        off: jest.fn(),
+      } as unknown as TrackEffect);
 
-        const optedOutEffect = createEffect('opted-out-effect', 'kind-a');
-        const defaultEffect = createEffect('default-effect', 'kind-b');
+    beforeEach(() => {
+      microphoneStream = new LocalMicrophoneStream(createMockedAudioStream());
+    });
 
-        await audioLocalStream.addEffect(optedOutEffect, { constraintHandlers: false });
-        await audioLocalStream.addEffect(defaultEffect, {});
+    it('should skip constraint events only for the effect added with constraintHandlers false', async () => {
+      expect.hasAssertions();
 
-        expect(audioLocalStream.getEffectById('opted-out-effect')).toBe(optedOutEffect);
-        expect(optedOutEffect.on).not.toHaveBeenCalledWith(
-          'constraints-required',
-          expect.anything()
-        );
-        expect(optedOutEffect.on).not.toHaveBeenCalledWith(
-          'constraints-released',
-          expect.anything()
-        );
-        expect(defaultEffect.on).toHaveBeenCalledWith('constraints-required', expect.any(Function));
-        expect(defaultEffect.on).toHaveBeenCalledWith('constraints-released', expect.any(Function));
+      const effectWithoutConstraintHandlers = createEffect('effect-a', 'kind-a');
+      const defaultEffect = createEffect('effect-b', 'kind-b');
+
+      await microphoneStream.addEffect(effectWithoutConstraintHandlers, {
+        constraintHandlers: false,
       });
+      await microphoneStream.addEffect(defaultEffect, {});
 
-      it("should keep the first call's constraintHandlers when the same effect is added again", async () => {
-        expect.hasAssertions();
+      expect(microphoneStream.getEffectById('effect-a')).toBe(effectWithoutConstraintHandlers);
+      expect(effectWithoutConstraintHandlers.on).not.toHaveBeenCalledWith(
+        'constraints-required',
+        expect.anything()
+      );
+      expect(effectWithoutConstraintHandlers.on).not.toHaveBeenCalledWith(
+        'constraints-released',
+        expect.anything()
+      );
+      expect(defaultEffect.on).toHaveBeenCalledWith('constraints-required', expect.any(Function));
+      expect(defaultEffect.on).toHaveBeenCalledWith('constraints-released', expect.any(Function));
+    });
 
-        const optedOutEffect = createEffect('opted-out-effect', 'kind-a');
+    it('should preserve the constraintHandlers setting when re-adding the same effect', async () => {
+      expect.hasAssertions();
 
-        await audioLocalStream.addEffect(optedOutEffect, { constraintHandlers: false });
-        await audioLocalStream.addEffect(optedOutEffect);
+      const effectWithoutConstraintHandlers = createEffect('effect-a', 'kind-a');
 
-        expect(optedOutEffect.on).not.toHaveBeenCalledWith(
-          'constraints-required',
-          expect.anything()
-        );
+      await microphoneStream.addEffect(effectWithoutConstraintHandlers, {
+        constraintHandlers: false,
       });
+      await microphoneStream.addEffect(effectWithoutConstraintHandlers);
+
+      expect(effectWithoutConstraintHandlers.on).not.toHaveBeenCalledWith(
+        'constraints-required',
+        expect.anything()
+      );
     });
   });
 });

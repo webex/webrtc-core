@@ -22,8 +22,8 @@ const filterToSupportedConstraints = (settings: MediaTrackSettings): MediaTrackC
 
 export interface MicrophoneEffectOptions {
   /**
-   * Set to `false` so the stream does not subscribe to the effect's `constraints-required` and
-   * `constraints-released` events and never re-acquires the microphone track for that effect.
+   * Set to `false` so the stream never changes the microphone track when this effect requires or
+   * releases audio constraints.
    */
   constraintHandlers?: false;
 }
