@@ -20,18 +20,36 @@ const filterToSupportedConstraints = (settings: MediaTrackSettings): MediaTrackC
   );
 };
 
+export interface MicrophoneEffectOptions {
+  /**
+   * By default, the stream handles the effect's audio constraints and may re-acquire the microphone.
+   * Set to `false` if the application manages the constraints and microphone track itself.
+   */
+  constraintHandlers?: false;
+}
+
 /**
  * A local microphone stream.
  */
 export class LocalMicrophoneStream extends LocalAudioStream {
   /**
-   * @inheritdoc
+   * Adds an effect to the microphone stream.
+   *
+   * If an effect with the same id has already been added, this call does nothing and the new
+   * options are ignored.
+   *
+   * @param effect - The effect to add.
+   * @param options - Options for the effect. See {@link MicrophoneEffectOptions}.
+   * @returns Resolves when the effect has been added.
    */
-  async addEffect(effect: TrackEffect): Promise<void> {
+  async addEffect(effect: TrackEffect, options?: MicrophoneEffectOptions): Promise<void> {
     if (this.effects.some((e) => e.id === effect.id)) {
       return;
     }
     await super.addEffect(effect);
+    if (options?.constraintHandlers === false) {
+      return;
+    }
     this.addConstraintHandlers(effect);
   }
 

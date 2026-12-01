@@ -529,4 +529,74 @@ describe('LocalMicrophoneStream', () => {
       expect(systemAudioTrackStopSpy).not.toHaveBeenCalled();
     });
   });
+
+  describe('addEffect', () => {
+    let microphoneStream: LocalMicrophoneStream;
+
+    /**
+     * Create a stub effect that records the events it is subscribed to.
+     *
+     * @param id - The effect ID.
+     * @param kind - The effect kind.
+     * @returns The stub effect.
+     */
+    const createEffect = (id: string, kind: string): TrackEffect =>
+      ({
+        id,
+        kind,
+        isEnabled: false,
+        dispose: jest.fn().mockResolvedValue(undefined),
+        load: jest.fn().mockResolvedValue(undefined),
+        on: jest.fn(),
+        off: jest.fn(),
+      } as unknown as TrackEffect);
+
+    beforeEach(() => {
+      microphoneStream = new LocalMicrophoneStream(createMockedAudioStream());
+    });
+
+    it('should skip constraint events only for the effect added with constraintHandlers false', async () => {
+      expect.hasAssertions();
+
+      const effectWithoutConstraintHandlers = createEffect('effect-a', 'kind-a');
+      const defaultEffect = createEffect('effect-b', 'kind-b');
+
+      await microphoneStream.addEffect(effectWithoutConstraintHandlers, {
+        constraintHandlers: false,
+      });
+      await microphoneStream.addEffect(defaultEffect, {});
+
+      expect(microphoneStream.getEffectById('effect-a')).toBe(effectWithoutConstraintHandlers);
+      expect(effectWithoutConstraintHandlers.on).not.toHaveBeenCalledWith(
+        'constraints-required',
+        expect.anything()
+      );
+      expect(effectWithoutConstraintHandlers.on).not.toHaveBeenCalledWith(
+        'constraints-released',
+        expect.anything()
+      );
+      expect(defaultEffect.on).toHaveBeenCalledWith('constraints-required', expect.any(Function));
+      expect(defaultEffect.on).toHaveBeenCalledWith('constraints-released', expect.any(Function));
+    });
+
+    it('should preserve the constraintHandlers setting when re-adding the same effect', async () => {
+      expect.hasAssertions();
+
+      const effectWithoutConstraintHandlers = createEffect('effect-a', 'kind-a');
+
+      await microphoneStream.addEffect(effectWithoutConstraintHandlers, {
+        constraintHandlers: false,
+      });
+      await microphoneStream.addEffect(effectWithoutConstraintHandlers);
+
+      expect(effectWithoutConstraintHandlers.on).not.toHaveBeenCalledWith(
+        'constraints-required',
+        expect.anything()
+      );
+      expect(effectWithoutConstraintHandlers.on).not.toHaveBeenCalledWith(
+        'constraints-released',
+        expect.anything()
+      );
+    });
+  });
 });
