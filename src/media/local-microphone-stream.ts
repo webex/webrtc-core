@@ -35,7 +35,8 @@ export class LocalMicrophoneStream extends LocalAudioStream {
   /**
    * Adds an effect to the microphone stream.
    *
-   * Adding the same effect again is a no-op, so the first call's options win.
+   * If an effect with the same id has already been added, this call does nothing and the new
+   * options are ignored.
    *
    * @param effect - The effect to add.
    * @param options - Options for the effect. See {@link MicrophoneEffectOptions}.
