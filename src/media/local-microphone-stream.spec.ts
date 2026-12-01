@@ -593,6 +593,10 @@ describe('LocalMicrophoneStream', () => {
         'constraints-required',
         expect.anything()
       );
+      expect(effectWithoutConstraintHandlers.on).not.toHaveBeenCalledWith(
+        'constraints-released',
+        expect.anything()
+      );
     });
   });
 });
