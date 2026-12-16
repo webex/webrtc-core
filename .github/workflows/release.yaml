@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  validate:
+  validate-and-build:
     name: Lint, Test & Build
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -51,8 +51,8 @@ jobs:
 
   release:
     name: Publish to npm
-    needs: validate
-    # npm Trusted Publishing rejects OIDC tokens issued to self-hosted runners.
+    needs: validate-and-build
+    # npm Trusted Publishing requires a GitHub-hosted runner.
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # Must match the environment registered on the npm trusted publisher.

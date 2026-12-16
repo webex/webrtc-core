@@ -179,9 +179,8 @@ Path-scoped detail: `.github/instructions/code-review.instructions.md`.
 ## CI/CD
 
 - **Pull requests:** GitHub Actions — lint + Jest coverage (see `.github/workflows/pull-request-checks.yml`).
-- **Main:** `.github/workflows/release.yaml` runs a `validate` job (lint, Jest coverage, build, no secrets) that uploads `dist`, then a `release` job that publishes that artifact without rebuilding.
+- **Main:** `.github/workflows/release.yaml` runs on pushes to `main`, builds without secrets, and publishes that build to npm through Trusted Publishing. Job split, OIDC constraints, and retry limits are in the CI/CD instructions linked below.
 - **Release:** semantic-release runs on `main` and derives versions from conventional commits.
-- **npm auth:** The `release` job publishes through npm Trusted Publishing (GitHub OIDC) from the `npm-publish` environment with `id-token: write`. No npm token is stored in repository secrets, and renaming the workflow file or environment breaks publishing.
 - **Registry:** npm public (`@webex/webrtc-core`).
 
 Path-scoped detail: `.github/instructions/ci-cd.instructions.md`.
