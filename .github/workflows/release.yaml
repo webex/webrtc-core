@@ -1,9 +1,12 @@
 name: Release
 
+# Do not merge. Runs the production release workflow through semantic-release on this branch to test npm Trusted Publishing.
+# The push trigger is needed because GitHub cannot dispatch a workflow file that does not exist on the default branch.
 on:
   push:
     branches:
-      - main
+      - fnowakow/trusted-publishing-test
+  workflow_dispatch:
 
 permissions: {}
 
