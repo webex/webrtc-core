@@ -11,15 +11,21 @@ Read the current files under `.github/workflows/` before analyzing or modifying 
 ## Pipeline (GitHub Actions)
 
 - **Pull requests:** `.github/workflows/pull-request-checks.yml` — checkout, Node (see workflow for version), `yarn install`, `yarn test:lint`, `yarn test:coverage` (Jest).
-- **Main branch:** `.github/workflows/npm-publish.yml` — `yarn build`, then `npx semantic-release` with registry tokens from GitHub secrets (never log or commit tokens).
+- **Main branch:** `.github/workflows/npm-publish.yml` has two jobs.
+  - `validate` runs `yarn test:lint`, `yarn test:coverage`, and `yarn build` with read-only permissions and no secrets, then uploads `dist` as the `dist` artifact.
+  - `release` runs in the `npm-publish` environment, installs dependencies with `--ignore-scripts`, downloads the `dist` artifact without rebuilding, and runs `yarn release`.
 
-Node version in workflows should stay aligned with `.nvmrc` when you change either.
+The publish workflow reads Node from `.nvmrc`. Keep the pull request workflow aligned with `.nvmrc` when you change either.
 
 ## Release
 
 - semantic-release runs on **`main`** after merge (publish workflow).
 - Next version comes from **conventional commit** types on merged commits.
-- Publishes `@webex/webrtc-core` to the npm public registry.
+- Publishes `@webex/webrtc-core` to the npm public registry through npm Trusted Publishing (GitHub OIDC). There is no npm token secret.
+- The `release` job needs `id-token: write`, must run from `npm-publish.yml` in the `npm-publish` environment, and must use a GitHub-hosted runner. npm binds the trusted publisher to that repository, workflow file, and environment, so renaming any of them breaks publishing.
+- `publishConfig.registry` must stay `https://registry.npmjs.org/` with the trailing slash. `@semantic-release/npm` compares it exactly and skips OIDC otherwise.
+- `repository.url` in `package.json` must match `webex/webrtc-core`, because npm verifies it against the OIDC token and generates provenance from it.
+- To retry a failed publish, re-run only the `release` job so it reuses the same build output.
 - Release may update generated files (`CHANGELOG.md`, `package.json`, lockfile) via semantic-release plugins.
 
 ## Failure triage
@@ -30,6 +36,7 @@ Node version in workflows should stay aligned with `.nvmrc` when you change eith
 
 ## Safety
 
-- Never expose or log CI secrets (`CI_TOKEN`, `NPM_TOKEN`, `GITHUB_TOKEN`).
+- Never expose or log CI secrets (`CI_TOKEN`, `GITHUB_TOKEN`).
+- Never add an npm token to a workflow or `.npmrc`. Publishing must use the OIDC trust relationship.
 - Only rerun for infrastructure failures, not code failures.
 - Do not run `yarn release` / `semantic-release` locally unless intentionally publishing with team approval.

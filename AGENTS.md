@@ -57,7 +57,7 @@ Keep `AGENTS.md`, scoped instructions, and repository skills aligned with checke
 
 If this document disagrees with `package.json`, workflows, or source code, **the repository wins**. Correct this document and remove rules that no longer apply.
 
-**Last verified:** 2026-08-10.
+**Last verified:** 2026-12-16.
 
 ## Repository layout
 
@@ -179,8 +179,9 @@ Path-scoped detail: `.github/instructions/code-review.instructions.md`.
 ## CI/CD
 
 - **Pull requests:** GitHub Actions — lint + Jest coverage (see `.github/workflows/pull-request-checks.yml`).
-- **Main:** semantic-release publish workflow (see `.github/workflows/npm-publish.yml`).
+- **Main:** `.github/workflows/npm-publish.yml` runs a `validate` job (lint, Jest coverage, build, no secrets) that uploads `dist`, then a `release` job that publishes that artifact without rebuilding.
 - **Release:** semantic-release runs on `main` and derives versions from conventional commits.
+- **npm auth:** The `release` job publishes through npm Trusted Publishing (GitHub OIDC) from the `npm-publish` environment with `id-token: write`. No npm token is stored in repository secrets, and renaming the workflow file or environment breaks publishing.
 - **Registry:** npm public (`@webex/webrtc-core`).
 
 Path-scoped detail: `.github/instructions/ci-cd.instructions.md`.
