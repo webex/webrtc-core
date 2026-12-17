@@ -1,6 +1,6 @@
 {
   "name": "@webex/webrtc-core",
-  "version": "2.15.4-trusted-publishing.3",
+  "version": "2.15.4-trusted-publishing.4",
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
   "browser": "dist/umd/index.js",
