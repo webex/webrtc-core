@@ -1,3 +1,31 @@
+## [2.15.4-trusted-publishing.4](https://github.com/webex/webrtc-core/compare/v2.15.4-trusted-publishing.3...v2.15.4-trusted-publishing.4) (2026-12-17)
+
+
+### Bug Fixes
+
+* trigger fourth trusted publishing test release ([c0b5933](https://github.com/webex/webrtc-core/commit/c0b59339d72b21b26ee0377767e401535d45199b))
+
+## [2.15.4-trusted-publishing.3](https://github.com/webex/webrtc-core/compare/v2.15.4-trusted-publishing.2...v2.15.4-trusted-publishing.3) (2026-12-17)
+
+
+### Bug Fixes
+
+* trigger third trusted publishing test release ([fa6b6b4](https://github.com/webex/webrtc-core/commit/fa6b6b443138e376ac36f5772e714fcc420bc8e6))
+
+## [2.15.4-trusted-publishing.2](https://github.com/webex/webrtc-core/compare/v2.15.4-trusted-publishing.1...v2.15.4-trusted-publishing.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* trigger second trusted publishing test release ([2224450](https://github.com/webex/webrtc-core/commit/22244506b893520bf88b82d5fc47c94460c4530b))
+
+## [2.15.4-trusted-publishing.1](https://github.com/webex/webrtc-core/compare/v2.15.3...v2.15.4-trusted-publishing.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* trigger trusted publishing test release ([33de08b](https://github.com/webex/webrtc-core/commit/33de08b2cdfc98b51b50cd572e6828ff3250531c))
+
 ## [2.15.3](https://github.com/webex/webrtc-core/compare/v2.15.2...v2.15.3) (2026-11-18)
 
 

@@ -1,6 +1,11 @@
 {
   "branches": [
-    "main"
+    "main",
+    {
+      "name": "fnowakow/trusted-publishing-test",
+      "prerelease": "trusted-publishing",
+      "channel": "trusted-publishing-test"
+    }
   ],
   "plugins": [
     "@semantic-release/commit-analyzer",
