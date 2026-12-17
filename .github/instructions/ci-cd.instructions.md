@@ -10,12 +10,12 @@ Read the current files under `.github/workflows/` before analyzing or modifying 
 
 ## Pipeline (GitHub Actions)
 
-- **Pull requests:** `.github/workflows/pull-request-checks.yml` — checkout, Node (see workflow for version), `yarn install`, `yarn test:lint`, `yarn test:coverage` (Jest).
+- **Pull requests:** `.github/workflows/pull-request-checks.yml` — checkout, Node, `yarn install --frozen-lockfile`, `yarn test:lint`, `yarn test:coverage` (Jest).
 - **Main branch:** `.github/workflows/release.yaml` has two jobs.
   - `validate-and-build` runs `yarn test:lint`, `yarn test:coverage`, and `yarn build` with read-only permissions and no secrets, then uploads `dist` as the `dist` artifact.
   - `release` runs in the `npm-publish` environment, installs dependencies with `--ignore-scripts`, downloads the `dist` artifact without rebuilding, and runs `yarn release`.
 
-The publish workflow reads Node from `.nvmrc`. Keep the pull request workflow aligned with `.nvmrc` when you change either.
+Both workflows read Node from `.nvmrc` and enable Corepack. semantic-release 25 requires Node 22.14.0 or newer.
 
 ## Release
 
