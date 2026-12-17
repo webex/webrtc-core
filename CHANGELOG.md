@@ -1,3 +1,10 @@
+## [2.15.4-trusted-publishing.2](https://github.com/webex/webrtc-core/compare/v2.15.4-trusted-publishing.1...v2.15.4-trusted-publishing.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* trigger second trusted publishing test release ([2224450](https://github.com/webex/webrtc-core/commit/22244506b893520bf88b82d5fc47c94460c4530b))
+
 ## [2.15.4-trusted-publishing.1](https://github.com/webex/webrtc-core/compare/v2.15.3...v2.15.4-trusted-publishing.1) (2026-12-16)
 
 
