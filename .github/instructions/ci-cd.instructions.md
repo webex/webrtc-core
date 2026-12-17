@@ -24,7 +24,7 @@ Both workflows read Node from `.nvmrc` and enable Corepack. semantic-release 25 
 - Publishes `@webex/webrtc-core` to the npm public registry through npm Trusted Publishing (GitHub OIDC).
 - The `release` job needs `id-token: write`, must run from `release.yaml` in the `npm-publish` environment, and must use a GitHub-hosted runner. npm binds the trusted publisher to that repository, workflow file, and environment, so renaming any of them breaks publishing.
 - `publishConfig.registry` must stay `https://registry.npmjs.org/` with the trailing slash. `@semantic-release/npm` compares it exactly and skips OIDC otherwise.
-- `repository.url` in `package.json` must match `webex/webrtc-core`, because npm verifies it against the OIDC token and generates provenance from it.
+- `repository` in `package.json` must match `webex/webrtc-core`, because npm verifies it against the OIDC token and generates provenance from it.
 - semantic-release pushes the release commit and version tag before it publishes to npm. Re-running the `release` job only recovers failures that happen before the tag is pushed, such as a failed OIDC exchange. If the tag exists but npm does not have that version, a re-run finds no new commits and publishes nothing, so treat it as a release incident.
 - Release may update generated files (`CHANGELOG.md`, `package.json`, lockfile) via semantic-release plugins.
 
