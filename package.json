@@ -16,10 +16,7 @@
     "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/webex/webrtc-core.git"
-  },
+  "repository": "git+https://github.com/webex/webrtc-core.git",
   "license": "MIT",
   "engines": {
     "node": ">=18.18.0",
