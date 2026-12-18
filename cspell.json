@@ -30,6 +30,8 @@
     "mkdir",
     "multistream",
     "negotiatedneeded",
+    "npmrc",
+    "OIDC",
     "peerconnectionstatechange",
     "preprocessors",
     "prettierignore",
